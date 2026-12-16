@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 
 - Guest-list name parsing is the pure function in `src/lib/guest-list.ts`, covered by `src/test/guest-list.test.ts`; UI never parses names itself. Why: one tested place decides column order and name splitting.
+- Browser companion source is plain Manifest V3 JavaScript in `extension/`; after changing it, rebuild `public/warm-intros-companion.zip`. Why: the app serves the packaged ZIP, not the source files.

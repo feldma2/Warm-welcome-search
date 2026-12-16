@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warm Intros Connection Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand">Warm Intros</p>
+      <h1>Connection companion</h1>
+      <p>Export the connections you can already see on your own account.</p>
+    </header>
+
+    <main>
+      <section class="capture" aria-labelledby="capture-title">
+        <h2 id="capture-title">Capture a connections page</h2>
+        <p id="site-status" class="status">Open your own LinkedIn connections or Facebook friends page.</p>
+        <div class="page-links">
+          <a href="https://www.linkedin.com/mynetwork/invite-connect/connections/" target="_blank" rel="noreferrer">Open LinkedIn</a>
+          <a href="https://www.facebook.com/me/friends" target="_blank" rel="noreferrer">Open Facebook</a>
+        </div>
+        <button id="start" type="button" class="primary">Capture &amp; scroll</button>
+        <button id="stop" type="button" class="secondary" hidden>Stop capture</button>
+        <p id="progress" class="progress" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="export" aria-labelledby="export-title">
+        <div class="count-row">
+          <h2 id="export-title"><span id="count">0</span> contacts saved</h2>
+          <button id="clear" type="button" class="text-button">Clear</button>
+        </div>
+        <p>Your CSV combines the LinkedIn and Facebook contacts captured in this browser.</p>
+        <button id="export" type="button" class="primary" disabled>Download CSV</button>
+      </section>
+
+      <details>
+        <summary>What this can access</summary>
+        <p>Only names and profile links loaded on the page after you start capture. It cannot read passwords, hidden networks, second-degree connections, or mutual friends.</p>
+        <p>Use it only with your own account and follow each site's terms. Site layout changes can affect what is captured.</p>
+      </details>
+    </main>
+
+    <script src="connection-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

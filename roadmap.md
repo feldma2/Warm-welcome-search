@@ -1,0 +1,5 @@
+# Roadmap
+
+- [x] Build and package the Chrome/Edge companion for capturing your own visible LinkedIn and Facebook connections.
+- [x] Add the companion download and a personal connection CSV import to Warm Intros.
+- [x] Verify contact extraction, CSV export, and the app's import flow.

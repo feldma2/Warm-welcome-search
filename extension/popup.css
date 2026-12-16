@@ -1,0 +1,150 @@
+:root {
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.22 0.03 160);
+  --card: oklch(0.992 0.006 85);
+  --primary: oklch(0.38 0.08 160);
+  --primary-foreground: oklch(0.975 0.012 85);
+  --muted: oklch(0.46 0.03 160);
+  --border: oklch(0.88 0.02 85);
+  --accent: oklch(0.91 0.05 80);
+  font-family: Arial, sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  background: var(--background);
+}
+
+header,
+main {
+  padding: 20px;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+}
+
+header p,
+section p,
+details p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.brand {
+  margin: 0 0 8px;
+  color: var(--primary) !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+}
+
+section {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+button {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.primary {
+  border: 1px solid var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.secondary {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  background: var(--accent);
+}
+
+.page-links {
+  display: flex;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.page-links a {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status,
+.progress {
+  margin-bottom: 0;
+}
+
+.progress:not(:empty) {
+  margin-top: 10px;
+}
+
+.count-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.text-button {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--primary);
+  background: transparent;
+  font-size: 12px;
+}
+
+details {
+  font-size: 13px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details p {
+  margin: 10px 0 0;
+}

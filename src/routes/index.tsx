@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { ConnectionImport } from "@/components/ConnectionImport";
 import { GuestListImport } from "@/components/GuestListImport";
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -43,6 +44,9 @@ function Index() {
         </p>
         <div className="mt-10">
           <GuestListImport />
+        </div>
+        <div className="mt-12">
+          <ConnectionImport />
         </div>
       </main>
     </div>
