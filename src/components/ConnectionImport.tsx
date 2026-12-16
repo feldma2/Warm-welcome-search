@@ -66,14 +66,14 @@ export function ConnectionImport() {
           Bring in your LinkedIn and Facebook connections.
         </h2>
         <p className="mt-3 text-muted-foreground">
-          The browser companion reads names and profile links already visible on your own connections
-          pages. You choose what to capture and which CSV to upload here.
+          Choose either option 1 or option 2 to get your contacts — you do not need to do both.
+          Then upload your CSV files below, whichever option you used.
         </p>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="rounded-xl border bg-card p-6 shadow-xs">
-          <h3 className="font-display text-2xl">1. Get the browser companion</h3>
+          <h3 className="font-display text-2xl">1. Use the browser companion</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Works in Chrome, Edge, and other Chromium browsers. It cannot read passwords, hidden
             connections, second-degree networks, or mutual friends.
@@ -88,7 +88,7 @@ export function ConnectionImport() {
               <li>Open chrome://extensions and turn on Developer mode.</li>
               <li>Choose Load unpacked and select the unzipped folder.</li>
               <li>Open your own connections page from the companion, then choose Capture &amp; scroll.</li>
-              <li>When capture finishes, choose Download CSV.</li>
+              <li>When capture finishes, choose Download CSV, then upload it below.</li>
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
               Use the companion only with your own account and follow each site's terms. Site layout
@@ -98,9 +98,40 @@ export function ConnectionImport() {
         </div>
 
         <div className="rounded-xl border bg-card p-6 shadow-xs">
-          <h3 className="font-display text-2xl">2. Add your connection CSV</h3>
+          <h3 className="font-display text-2xl">2. Download directly from each site</h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Upload the companion's CSV, or a connections export with first-name and last-name headers.
+            No companion needed. Follow the instructions for LinkedIn, Facebook, or both.
+          </p>
+          <details className="mt-5 text-sm">
+            <summary className="cursor-pointer font-medium">How to download LinkedIn connections</summary>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+              <li>On LinkedIn, open Me → Settings &amp; Privacy → Data privacy.</li>
+              <li>Under How LinkedIn uses your data, choose Download your data (sometimes called Get a copy of your data).</li>
+              <li>Select Connections if offered, or the larger data archive that includes connections, then choose Request archive.</li>
+              <li>Wait for LinkedIn's email, follow its download link, and unzip the archive.</li>
+              <li>Find Connections.csv. If there are notes above the First Name and Last Name header row, remove those notes in a spreadsheet and save as CSV. Upload that CSV below.</li>
+            </ol>
+            <a className="mt-3 inline-block text-primary underline underline-offset-4" href="https://www.linkedin.com/help/linkedin/answer/a566336/export-connections-from-linkedin" target="_blank" rel="noreferrer">LinkedIn's official download guide</a>
+          </details>
+          <details className="mt-5 text-sm">
+            <summary className="cursor-pointer font-medium">How to download Facebook friends</summary>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+              <li>On Facebook, open Settings &amp; privacy → Settings, then Accounts Center (or Meta Account settings).</li>
+              <li>Open Your information and permissions → Export your information (sometimes called Download your information).</li>
+              <li>Create an export, choose your Facebook profile, and select Export to device or Download to device.</li>
+              <li>Select only Friends or Friends and followers if available. Choose All time and HTML for an easy-to-read list, then start the export.</li>
+              <li>When Facebook notifies you it is ready, download and unzip it. Open the friends list and copy the names into a spreadsheet with a Name column, or First Name and Last Name columns. Save as CSV and upload below.</li>
+            </ol>
+            <p className="mt-3 text-xs text-muted-foreground">Facebook exports HTML or JSON, not a ready-to-upload CSV. This app cannot upload those files or the ZIP directly; option 1 avoids the spreadsheet conversion.</p>
+            <a className="mt-3 inline-block text-primary underline underline-offset-4" href="https://www.facebook.com/help/212802592074644" target="_blank" rel="noreferrer">Facebook's official download guide</a>
+          </details>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-xl border bg-card p-6 shadow-xs">
+          <h3 className="font-display text-2xl">Upload your CSV — after either option</h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Choose one or more CSV files from either option. You can select your LinkedIn and Facebook files together.
           </p>
           <input
             ref={fileInput}
@@ -134,7 +165,6 @@ export function ConnectionImport() {
           <p className="mt-4 text-xs text-muted-foreground">
             Files are read in this page and are not saved if you reload.
           </p>
-        </div>
       </div>
 
       {error && (
