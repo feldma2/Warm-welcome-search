@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Guest-list name parsing is the pure function in `src/lib/guest-list.ts`, covered by `src/test/guest-list.test.ts`; UI never parses names itself. Why: one tested place decides column order and name splitting.
