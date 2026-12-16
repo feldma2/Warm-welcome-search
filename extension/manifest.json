@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Warm Intros Connection Companion",
-  "version": "1.0.0",
-  "description": "Capture your own visible LinkedIn and Facebook connections and export them as a CSV for Warm Intros.",
+  "version": "1.1.0",
+  "description": "Export your own LinkedIn and Facebook connections, and check how you are connected to each guest on your list.",
   "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.linkedin.com/*", "https://www.facebook.com/*"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Warm Intros Connection Companion"

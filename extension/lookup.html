@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warm Intros — Guest lookup</title>
+    <link rel="stylesheet" href="lookup.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand">Warm Intros</p>
+      <h1>Guest lookup</h1>
+      <p>
+        See how you are connected to each guest on LinkedIn and Facebook, using the searches your own
+        account can already make.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">1. Add your guest list</h2>
+        <label for="names">Paste names, one per line</label>
+        <textarea id="names" rows="5" placeholder="Ada Lovelace&#10;Grace Hopper"></textarea>
+        <div class="row">
+          <label for="order">Name order</label>
+          <select id="order">
+            <option value="first-last">First name first</option>
+            <option value="last-first">Last name first</option>
+          </select>
+          <button id="add" type="button" class="primary">Add to list</button>
+          <label class="file-button" for="file">Or choose a CSV file</label>
+          <input id="file" type="file" accept=".csv,.txt,text/csv,text/plain" class="visually-hidden" />
+        </div>
+      </section>
+
+      <section aria-labelledby="run-title">
+        <h2 id="run-title">2. Check each guest</h2>
+        <p>
+          Each check opens a search window, reads the people it shows, then brings you back here. Stay
+          signed in to both sites, and check a few guests at a time rather than hundreds in a row.
+        </p>
+        <div class="row">
+          <label><input id="use-linkedin" type="checkbox" checked /> LinkedIn</label>
+          <label><input id="use-facebook" type="checkbox" checked /> Facebook</label>
+        </div>
+        <div class="row">
+          <button id="next" type="button" class="primary" disabled>Check next guest</button>
+          <button id="export" type="button" class="secondary" disabled>Download results</button>
+          <button id="clear" type="button" class="text-button" disabled>Clear list</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p id="empty">Add your guest list to begin.</p>
+        <div class="table-wrap">
+          <table id="results" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Guest</th>
+                <th scope="col">LinkedIn</th>
+                <th scope="col">Facebook</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details>
+        <summary>What this can and cannot see</summary>
+        <p>
+          It reads only what the search pages show your own account: names, profile links, whether
+          someone is a 1st or 2nd connection or a friend, and the people you both know when the site
+          displays them. It cannot see private friend lists or anything hidden from you.
+        </p>
+        <p>
+          Results stay in this browser. Use it only with your own accounts; both sites limit automated
+          use, so keep the pace gentle.
+        </p>
+      </details>
+    </main>
+
+    <script src="connection-utils.js"></script>
+    <script src="search-utils.js"></script>
+    <script src="guest-list.js"></script>
+    <script src="lookup.js"></script>
+  </body>
+</html>

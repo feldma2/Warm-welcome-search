@@ -93,6 +93,10 @@
     render();
   });
 
+  document.getElementById("lookup").addEventListener("click", () => {
+    void chrome.tabs.create({ url: chrome.runtime.getURL("lookup.html") });
+  });
+
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === "warm-intros:progress") {
       progress.textContent = `Capture running… ${message.total} contacts saved.`;

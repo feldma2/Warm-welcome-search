@@ -75,8 +75,9 @@ export function ConnectionImport() {
         <div className="rounded-xl border bg-card p-6 shadow-xs">
           <h3 className="font-display text-2xl">1. Use the browser companion</h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Works in Chrome, Edge, and other Chromium browsers. It cannot read passwords, hidden
-            connections, second-degree networks, or mutual friends.
+            Works in Chrome, Edge, and other Chromium browsers. It reads only what LinkedIn and
+            Facebook already show your own account, and cannot read passwords or anything hidden
+            from you.
           </p>
           <Button type="button" className="mt-5" onClick={() => void downloadCompanion()}>
             <Download /> Download the companion
@@ -93,6 +94,28 @@ export function ConnectionImport() {
             <p className="mt-3 text-xs text-muted-foreground">
               Use the companion only with your own account and follow each site's terms. Site layout
               changes can affect what it captures.
+            </p>
+          </details>
+          <details className="mt-5 text-sm">
+            <summary className="cursor-pointer font-medium">
+              Check each guest on LinkedIn and Facebook
+            </summary>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+              <li>Sign in to LinkedIn and Facebook in the same browser.</li>
+              <li>Open the companion and choose Open guest lookup.</li>
+              <li>Paste your guest list or choose its CSV file.</li>
+              <li>
+                Choose Check next guest. A search window opens, then you return to the results.
+              </li>
+              <li>
+                For each guest you see a 1st or 2nd connection on LinkedIn, a friend or friend of a
+                friend on Facebook, and the people you both know when the site shows them.
+              </li>
+              <li>Confirm any match marked for review, then choose Download results.</li>
+            </ol>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Both sites limit automated searching, so check a few guests at a time. If you already
+              downloaded the companion, download it again to get guest lookup.
             </p>
           </details>
         </div>

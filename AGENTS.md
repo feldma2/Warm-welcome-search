@@ -32,4 +32,6 @@ use the editor.
 ## Project rules
 
 - Guest-list name parsing is the pure function in `src/lib/guest-list.ts`, covered by `src/test/guest-list.test.ts`; UI never parses names itself. Why: one tested place decides column order and name splitting.
-- Browser companion source is plain Manifest V3 JavaScript in `extension/`; after changing it, rebuild `public/warm-intros-companion.zip`. Why: the app serves the packaged ZIP, not the source files.
+- Browser companion source is plain Manifest V3 JavaScript in `extension/`; after changing it, run `bun run build:extension` to rebuild `public/warm-intros-companion.zip`. Why: the app serves the packaged ZIP, not the source files.
+- `extension/guest-list.js` is generated from `src/lib/guest-list.ts` by `bun run build:extension`; never edit it by hand. Why: the companion and the app must split names the same way.
+- Companion code that reads LinkedIn or Facebook pages lives in pure helpers (`extension/connection-utils.js`, `extension/search-utils.js`) tested through `node:vm` in `src/test/`; popup and lookup scripts only orchestrate. Why: page-reading rules are the fragile part and need tests without a browser.

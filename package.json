@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:extension": "bun build scripts/extension-guest-list.ts --outfile extension/guest-list.js --format iife --target browser && rm -f public/warm-intros-companion.zip && cd extension && nix run nixpkgs#zip -- -r ../public/warm-intros-companion.zip ."
   },
   "overrides": {
     "rolldown": "1.2.1",
