@@ -21,6 +21,8 @@
   const table = document.getElementById("results");
   const rows = document.getElementById("rows");
   const empty = document.getElementById("empty");
+  const directOnly = document.getElementById("direct-only");
+  const summary = document.getElementById("direct-summary");
   const useSource = {
     linkedin: document.getElementById("use-linkedin"),
     facebook: document.getElementById("use-facebook"),
@@ -387,13 +389,19 @@
   function render() {
     const sources = activeSources();
     const waiting = guests.filter(needsCheck).length;
-    table.hidden = guests.length === 0;
-    empty.hidden = guests.length > 0;
+    const visibleGuests = directOnly.checked ? search.directGuests(guests) : guests;
+    const counts = search.directSummary(guests);
+    summary.textContent = `${counts.total} direct ${counts.total === 1 ? "connection" : "connections"} out of ${guests.length} guests — LinkedIn: ${counts.linkedin} · Facebook: ${counts.facebook}${counts.review ? ` · ${counts.review} possible direct ${counts.review === 1 ? "match needs" : "matches need"} review` : ""}.`;
+    table.hidden = visibleGuests.length === 0;
+    empty.hidden = visibleGuests.length > 0;
+    empty.textContent = guests.length === 0 ? "Add your guest list to begin." :
+      "No confirmed direct connections yet. Check your guests, or uncheck the filter to see all results and review uncertain matches.";
     nextButton.disabled = busy || waiting === 0 || sources.length === 0;
     allButton.disabled = nextButton.disabled;
     stopButton.hidden = !batchRunning;
     stopButton.disabled = stopRequested;
-    exportButton.disabled = guests.length === 0;
+    exportButton.disabled = visibleGuests.length === 0;
+    exportButton.textContent = directOnly.checked ? "Download direct connections" : "Download results";
     clearButton.disabled = busy || guests.length === 0;
     addButton.disabled = busy;
     fileInput.disabled = busy;
@@ -401,7 +409,7 @@
     for (const source of SOURCES) useSource[source].disabled = busy;
 
     rows.replaceChildren(
-      ...guests.map((guest) => {
+      ...visibleGuests.map((guest) => {
         const row = el("tr");
         const name = el("th", "", search.guestName(guest));
         name.scope = "row";
@@ -450,11 +458,12 @@
   });
 
   exportButton.addEventListener("click", () => {
-    const blob = new Blob([search.resultsToCsv(guests)], { type: "text/csv;charset=utf-8" });
+    const visibleGuests = directOnly.checked ? search.directGuests(guests) : guests;
+    const blob = new Blob([search.resultsToCsv(visibleGuests)], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `warm-intros-guest-results-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `warm-intros-${directOnly.checked ? "direct-connections" : "guest-results"}-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus("Results downloaded.");
@@ -469,6 +478,7 @@
   });
 
   for (const source of SOURCES) useSource[source].addEventListener("change", render);
+  directOnly.addEventListener("change", render);
 
   chrome.tabs.onRemoved.addListener((tabId) => {
     if (tabId === searchTabId) searchTabId = null;

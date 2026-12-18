@@ -113,13 +113,14 @@ export function ConnectionImport() {
                 For each guest you see a 1st or 2nd connection on LinkedIn, a friend or friend of a
                 friend on Facebook, and the people you both know when the site shows them.
               </li>
-              <li>Confirm any match marked for review, then choose Download results.</li>
+              <li>The results summary counts direct connections: LinkedIn 1st connections or Facebook friends. Show direct connections only is on by default.</li>
+              <li>Uncheck the filter to review uncertain matches. Confirm the right person, then use Download direct connections to save only those guests.</li>
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
               Both sites limit automated searching and may restrict accounts. The companion pauses
               if a search fails or asks you to sign in. If you already installed it, download the
               updated companion, unzip it, then reload it at chrome://extensions (or load the new
-              folder). Close and reopen guest lookup to see Check all guests.
+              folder). Close and reopen guest lookup to see Check all guests and the direct-connection summary.
             </p>
           </details>
         </div>

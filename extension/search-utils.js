@@ -270,6 +270,25 @@
     return others > 0 ? `${names.join(", ")} + ${others} more` : names.join(", ");
   }
 
+  function isDirectConnection(result) {
+    return Boolean(result && result.status === "found" && result.relationship === "first" && !result.needsReview);
+  }
+
+  function directGuests(guests) {
+    return guests.filter((guest) => isDirectConnection(guest.linkedin) || isDirectConnection(guest.facebook));
+  }
+
+  function directSummary(guests) {
+    return {
+      total: directGuests(guests).length,
+      linkedin: guests.filter((guest) => isDirectConnection(guest.linkedin)).length,
+      facebook: guests.filter((guest) => isDirectConnection(guest.facebook)).length,
+      review: guests.filter((guest) => [guest.linkedin, guest.facebook].some((result) =>
+        result && result.status === "found" && result.relationship === "first" && result.needsReview,
+      )).length,
+    };
+  }
+
   function csvCell(value) {
     const text = String(value || "");
     return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -312,6 +331,9 @@
   }
 
   root.WarmIntrosSearchUtils = Object.freeze({
+    isDirectConnection,
+    directGuests,
+    directSummary,
     buildSearchUrl,
     guestName,
     mutualSummary,

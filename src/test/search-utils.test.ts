@@ -21,6 +21,8 @@ interface GuestName {
 }
 
 interface SearchUtils {
+  directGuests(guests: unknown[]): unknown[];
+  directSummary(guests: unknown[]): { total: number; linkedin: number; facebook: number; review: number };
   buildSearchUrl(source: Source, guest: GuestName): string;
   nameMatch(guest: GuestName, name: string): "exact" | "close" | "none";
   parseMutualText(text: string): { names: string[]; others: number };
@@ -56,6 +58,34 @@ function person(fullName: string, relationship: Candidate["relationship"]): Cand
 }
 
 describe("guest lookup search utilities", () => {
+  it("counts direct guests once across both sites and excludes second-level and uncertain matches", () => {
+    const first = { status: "found", relationship: "first" };
+    const second = { status: "found", relationship: "second" };
+    const guests = [
+      { ...ada, linkedin: first, facebook: first },
+      { firstName: "Grace", lastName: "Hopper", facebook: first },
+      { firstName: "Alan", lastName: "Turing", linkedin: second, facebook: second },
+      { firstName: "Chris", lastName: "Wren", linkedin: { ...first, needsReview: true } },
+      { firstName: "Pending", lastName: "Guest", linkedin: null },
+      { firstName: "Failed", lastName: "Guest", linkedin: { status: "error", relationship: "first" } },
+    ];
+    expect(utils.directSummary(guests)).toEqual({ total: 2, linkedin: 1, facebook: 2, review: 1 });
+    expect(utils.directGuests(guests)).toEqual(guests.slice(0, 2));
+    const csv = utils.resultsToCsv(utils.directGuests(guests));
+    expect(csv).toContain("Ada,Lovelace");
+    expect(csv).toContain("Grace,Hopper");
+    expect(csv).not.toContain("Alan,Turing");
+    expect(csv).not.toContain("Chris,Wren");
+  });
+
+  it("includes a direct match after confirmation and handles empty lists", () => {
+    const guest = { ...ada, linkedin: { status: "found", relationship: "first", needsReview: true } };
+    expect(utils.directSummary([guest]).total).toBe(0);
+    guest.linkedin.needsReview = false;
+    expect(utils.directSummary([guest]).total).toBe(1);
+    expect(utils.directSummary([])).toEqual({ total: 0, linkedin: 0, facebook: 0, review: 0 });
+  });
+
   it("reads a LinkedIn 2nd connection with the people both know", () => {
     document.body.innerHTML = `
       <main><ul>
