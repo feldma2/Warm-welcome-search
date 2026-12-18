@@ -34,17 +34,21 @@
       </section>
 
       <section aria-labelledby="run-title">
-        <h2 id="run-title">2. Check each guest</h2>
+        <h2 id="run-title">2. Check your guests</h2>
         <p>
-          Each check opens a search window, reads the people it shows, then brings you back here. Stay
-          signed in to both sites, and check a few guests at a time rather than hundreds in a row.
+          Choose Check all guests to work through your list automatically in one search window.
+          Searches run one at a time with pauses, not all at the same instant. Stay signed in to both
+          sites and keep this page open. Stop checking keeps your results; Check all guests resumes
+          the remaining checks. Automated searches can lead to account restrictions on either site.
         </p>
         <div class="row">
           <label><input id="use-linkedin" type="checkbox" checked /> LinkedIn</label>
           <label><input id="use-facebook" type="checkbox" checked /> Facebook</label>
         </div>
         <div class="row">
-          <button id="next" type="button" class="primary" disabled>Check next guest</button>
+          <button id="all" type="button" class="primary" disabled>Check all guests</button>
+          <button id="stop" type="button" class="secondary" hidden>Stop checking</button>
+          <button id="next" type="button" class="secondary" disabled>Check next guest</button>
           <button id="export" type="button" class="secondary" disabled>Download results</button>
           <button id="clear" type="button" class="text-button" disabled>Clear list</button>
         </div>

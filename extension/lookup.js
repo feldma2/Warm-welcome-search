@@ -13,6 +13,8 @@
   const addButton = document.getElementById("add");
   const fileInput = document.getElementById("file");
   const nextButton = document.getElementById("next");
+  const allButton = document.getElementById("all");
+  const stopButton = document.getElementById("stop");
   const exportButton = document.getElementById("export");
   const clearButton = document.getElementById("clear");
   const status = document.getElementById("status");
@@ -27,6 +29,8 @@
   let guests = [];
   let connections = [];
   let busy = false;
+  let batchRunning = false;
+  let stopRequested = false;
   let searchTabId = null;
   let lastSearchAt = 0;
 
@@ -229,6 +233,7 @@
       await work();
     } finally {
       busy = false;
+      batchRunning = false;
       await save();
       await returnHere();
       render();
@@ -248,6 +253,38 @@
       setStatus(
         left === 0 ? `Checked ${name}. Every guest has been checked.` : `Checked ${name}. ${left} still to check.`,
       );
+    });
+  }
+
+  function checkAllGuests() {
+    if (busy) return;
+    const sources = activeSources();
+    const pending = guests.filter(needsCheck);
+    if (sources.length === 0 || pending.length === 0) return;
+    batchRunning = true;
+    stopRequested = false;
+    return run(`Checking ${pending.length} guests…`, async () => {
+      let completed = 0;
+      for (const guest of pending) {
+        for (const source of sources) {
+          if (stopRequested) break;
+          if (guest[source] && guest[source].status !== "error") continue;
+          setStatus(`Guest ${completed + 1} of ${pending.length}: checking ${search.guestName(guest)} on ${SITE[source]}…`);
+          guest[source] = await searchSite(guest, source);
+          await save();
+          render();
+          if (guest[source].status === "error") {
+            setStatus(`Checking paused. ${guest[source].message} Your results are saved; choose Check all guests to resume.`);
+            return;
+          }
+        }
+        if (!needsCheck(guest)) completed += 1;
+        if (stopRequested) {
+          setStatus(`Checking stopped. ${completed} of ${pending.length} guests completed in this run. Your results are saved; choose Check all guests to resume.`);
+          return;
+        }
+      }
+      setStatus(`All guests checked. ${completed} ${completed === 1 ? "guest" : "guests"} completed in this run. Review any uncertain matches before downloading results.`);
     });
   }
 
@@ -353,9 +390,15 @@
     table.hidden = guests.length === 0;
     empty.hidden = guests.length > 0;
     nextButton.disabled = busy || waiting === 0 || sources.length === 0;
+    allButton.disabled = nextButton.disabled;
+    stopButton.hidden = !batchRunning;
+    stopButton.disabled = stopRequested;
     exportButton.disabled = guests.length === 0;
     clearButton.disabled = busy || guests.length === 0;
     addButton.disabled = busy;
+    fileInput.disabled = busy;
+    orderSelect.disabled = busy;
+    for (const source of SOURCES) useSource[source].disabled = busy;
 
     rows.replaceChildren(
       ...guests.map((guest) => {
@@ -397,6 +440,13 @@
     if (!guest) return;
     const sources = activeSources().filter((source) => !guest[source] || guest[source].status === "error");
     void checkGuest(guest, sources);
+  });
+
+  allButton.addEventListener("click", () => void checkAllGuests());
+  stopButton.addEventListener("click", () => {
+    stopRequested = true;
+    setStatus("Stopping after the current search finishes. Your results will be kept.");
+    render();
   });
 
   exportButton.addEventListener("click", () => {

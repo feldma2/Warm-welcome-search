@@ -98,15 +98,17 @@ export function ConnectionImport() {
           </details>
           <details className="mt-5 text-sm">
             <summary className="cursor-pointer font-medium">
-              Check each guest on LinkedIn and Facebook
+              Check all guests on LinkedIn and Facebook
             </summary>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
               <li>Sign in to LinkedIn and Facebook in the same browser.</li>
               <li>Open the companion and choose Open guest lookup.</li>
               <li>Paste your guest list or choose its CSV file.</li>
               <li>
-                Choose Check next guest. A search window opens, then you return to the results.
+                Choose Check all guests to check the whole list automatically. Searches run in
+                sequence with pauses in one window; keep the guest lookup page open.
               </li>
+              <li>Use Stop checking to pause after the current search. Results are saved in the companion; choose Check all guests to resume unfinished checks.</li>
               <li>
                 For each guest you see a 1st or 2nd connection on LinkedIn, a friend or friend of a
                 friend on Facebook, and the people you both know when the site shows them.
@@ -114,8 +116,10 @@ export function ConnectionImport() {
               <li>Confirm any match marked for review, then choose Download results.</li>
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
-              Both sites limit automated searching, so check a few guests at a time. If you already
-              downloaded the companion, download it again to get guest lookup.
+              Both sites limit automated searching and may restrict accounts. The companion pauses
+              if a search fails or asks you to sign in. If you already installed it, download the
+              updated companion, unzip it, then reload it at chrome://extensions (or load the new
+              folder). Close and reopen guest lookup to see Check all guests.
             </p>
           </details>
         </div>
