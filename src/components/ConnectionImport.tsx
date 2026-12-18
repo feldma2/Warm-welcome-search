@@ -113,8 +113,8 @@ export function ConnectionImport() {
                 For each guest you see a 1st or 2nd connection on LinkedIn, a friend or friend of a
                 friend on Facebook, and the people you both know when the site shows them.
               </li>
-              <li>The results summary counts direct connections: LinkedIn 1st connections or Facebook friends. Show direct connections only is on by default.</li>
-              <li>Uncheck the filter to review uncertain matches. Confirm the right person, then use Download direct connections to save only those guests.</li>
+              <li>The results summary counts direct connections: LinkedIn 1st connections or Facebook friends. Show direct connections only starts off, so every guest is visible.</li>
+              <li>Turn the filter on to see only direct connections. Confirm any uncertain match, then use Download direct connections to save only those guests.</li>
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
               Both sites limit automated searching and may restrict accounts. The companion pauses

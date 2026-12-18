@@ -64,20 +64,22 @@ const status = () => document.getElementById("status")?.textContent;
 beforeEach(() => { document.body.innerHTML = ""; });
 
 describe("whole-list guest lookup", () => {
-  it("defaults to direct-only results and lets the user show all guests without changing the summary", async () => {
+  it("shows every guest by default and filters to direct connections when the box is turned on", async () => {
     setup([
       { ...guests[0]!, linkedin: { status: "found", relationship: "first", fullName: "Ada Lovelace", profileUrl: "https://www.linkedin.com/in/ada" } },
       { ...guests[1]!, facebook: { status: "found", relationship: "second", fullName: "Grace Hopper", profileUrl: "https://www.facebook.com/grace" } },
     ]);
     await vi.waitFor(() => expect(document.getElementById("direct-summary")?.textContent).toContain("1 direct connection out of 2 guests"));
+    const filter = document.getElementById("direct-only") as HTMLInputElement;
+    expect(filter.checked).toBe(false);
+    expect(document.getElementById("rows")?.textContent).toContain("Ada Lovelace");
+    expect(document.getElementById("rows")?.textContent).toContain("Grace Hopper");
+    expect(button("export").textContent).toBe("Download results");
+    filter.click();
     expect(document.getElementById("rows")?.textContent).toContain("Ada Lovelace");
     expect(document.getElementById("rows")?.textContent).not.toContain("Grace Hopper");
-    expect(button("export").textContent).toBe("Download direct connections");
-    const filter = document.getElementById("direct-only") as HTMLInputElement;
-    filter.click();
-    expect(document.getElementById("rows")?.textContent).toContain("Grace Hopper");
     expect(document.getElementById("direct-summary")?.textContent).toContain("1 direct connection out of 2 guests");
-    expect(button("export").textContent).toBe("Download results");
+    expect(button("export").textContent).toBe("Download direct connections");
   });
 
   it("checks every guest on both sites in sequence from a single click", async () => {

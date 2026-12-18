@@ -8,3 +8,4 @@
 - [x] Add guest lookup to the companion: search LinkedIn and Facebook for each guest, show connection level and people both know.
 - [x] Add and verify one-click whole-list checking, progress, stop/resume, and updated companion instructions (automated tests and simulated Chrome searches; real-account testing remains with the user).
 - [x] Add and verify direct-connection summary, direct-only filter, and matching CSV results (26 tests passed; Chrome checks used sample results).
+- [x] Make the direct-connections filter start off so every guest is visible on open (26 tests passed; Chrome check on the packaged companion).
